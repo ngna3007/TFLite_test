@@ -1,0 +1,65 @@
+# Python dependencies for PhoBERT to TFLite conversion
+# =====================================================
+
+# EXPLANATION OF EACH PACKAGE:
+# ----------------------------
+
+# 1. transformers - Hugging Face library for loading pre-trained models
+#    WHY: Provides AutoModel and AutoTokenizer to load PhoBERT
+#    SOURCE: https://github.com/huggingface/transformers
+transformers>=4.35.0
+
+# 2. tensorflow - Google's machine learning framework
+#    WHY: Required for TFLite conversion and running TF models
+#    SOURCE: https://www.tensorflow.org/
+#    NOTE: We use tensorflow (not tensorflow-lite) because we need the converter
+tensorflow>=2.15.0
+
+# 3. optimum - Hugging Face's optimization library
+#    WHY: Simplifies model export to TFLite, ONNX, etc.
+#    SOURCE: https://github.com/huggingface/optimum
+#    NOTE: [exporters-tf] installs TensorFlow export dependencies
+optimum[exporters-tf]>=1.16.0
+
+# 4. numpy - Numerical computing library
+#    WHY: For array operations and representative dataset generation
+#    SOURCE: https://numpy.org/
+numpy>=1.24.0
+
+# 5. sentencepiece - Tokenization library
+#    WHY: PhoBERT uses sentencepiece for byte-pair encoding
+#    SOURCE: https://github.com/google/sentencepiece
+sentencepiece>=0.1.99
+
+# 6. protobuf - Protocol buffers (Google's data serialization)
+#    WHY: TensorFlow uses protobuf for model serialization
+#    NOTE: Version pinned due to compatibility issues
+protobuf>=3.20.0,<4.0.0
+
+# OPTIONAL: For faster conversion and testing
+# -------------------------------------------
+
+# 7. tensorflow-text - TensorFlow text processing ops
+#    WHY: For advanced text preprocessing (optional)
+# tensorflow-text>=2.15.0
+
+# 8. pillow - Image processing library
+#    WHY: Only needed if you want to visualize model architecture
+# pillow>=10.0.0
+
+
+# INSTALLATION INSTRUCTIONS:
+# --------------------------
+# Run this command in your terminal:
+#   pip install -r requirements.txt
+#
+# For GPU support (optional, faster conversion):
+#   pip install tensorflow[and-cuda]
+#
+# Estimated download size: ~2GB
+# Installation time: 5-10 minutes
+numpy>=2.3.3
+transformers>=4.35.0
+tensorflow>=2.15.0
+optimum[exporters-tf]>=1.16.0
+tf-keras>=2.15.0

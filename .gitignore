@@ -41,3 +41,8 @@ app-example
 # generated native folders
 /ios
 /android
+
+# worklog files
+COS40005_Worklog_*.pdf
+COS40005_Worklog_*.md
+EAT40005_Worklog_*.pdf
